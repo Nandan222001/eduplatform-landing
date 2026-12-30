@@ -41,7 +41,15 @@ export default defineConfig({
   adapter: vercel(),
   integrations: [
     securityHeaders,
-    sitemap({ filter: (page) => !/\/(404|thank-you|admin|links|api\/.*)\/?$/.test(page) }),
+    sitemap({
+      // Blog posts carry their real publish date as <lastmod>.
+      serialize: (item) => {
+        const file = `src/content/blog/${item.url.split('/blog/')[1]?.replace(/\/$/, '')}.md`;
+        const date = existsSync(file) && readFileSync(file, 'utf8').match(/^date:\s*"?([\d-]+)/m)?.[1];
+        return date ? { ...item, lastmod: date } : item;
+      },
+      filter: (page) => !/\/(404|thank-you|admin|links|api\/.*)\/?$/.test(page),
+    }),
   ],
   compressHTML: true,
   // CSS is small once compressed; inlining it removes the render-blocking request.

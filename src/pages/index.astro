@@ -19,13 +19,15 @@ import Why from '../components/home/Why.astro';
 import Steps from '../components/home/Steps.astro';
 import Voices from '../components/home/Voices.astro';
 import FaqCta from '../components/home/FaqCta.astro';
+import WhatIs from '../components/home/WhatIs.astro';
 import BlogPreview from '../components/home/BlogPreview.astro';
 import Newsletter from '../components/Newsletter.astro';
 import mainFaqs from '../data/faq.json';
+import about from '../data/about.json';
 import quickFaqs from '../data/home-faq.json';
 import '../styles/home.css';
 
-const faqs = [...quickFaqs, ...mainFaqs];
+const faqs = [...about.answers, ...quickFaqs, ...mainFaqs];
 
 const site = Astro.site!.toString().replace(/\/$/, '');
 const title = 'AI-Powered School Management Software for India | Sarasvi';
@@ -44,6 +46,9 @@ const schema = [
     logo: site + '/logo-512.png',
     email: 'contact@sarasvi.site',
     telephone: '+91-92260-02903',
+    description: about.answers[0].a,
+    areaServed: { '@type': 'Country', name: 'India' },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'sales', telephone: '+91-92260-02903', email: 'contact@sarasvi.site', areaServed: 'IN' },
   },
   {
     '@context': 'https://schema.org',
@@ -65,13 +70,15 @@ const schema = [
     url: site + '/',
     image: site + '/og-image.jpg',
     publisher: { '@id': site + '/#org' },
-    offers: {
-      '@type': 'AggregateOffer',
+    featureList: ['Attendance', 'Timetable', 'Exams and results', 'Fee collection by UPI, card and net banking', 'Parent app', 'AI Study Buddy', 'Homework scanner', 'Live classes', 'Library', 'Transport'],
+    offers: [['Starter', 29], ['Growth', 59]].map(([name, price]) => ({
+      '@type': 'Offer',
+      name,
+      price,
       priceCurrency: 'INR',
-      lowPrice: 29,
-      highPrice: 59,
-      offerCount: 3,
-    },
+      url: site + '/#pricing',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'INR', unitText: 'per student per month', valueAddedTaxIncluded: false },
+    })),
   },
   {
     '@context': 'https://schema.org',
@@ -98,6 +105,7 @@ const schema = [
 ];
 ---
 <Layout title={title} description={description} path="/" schema={schema}>
+  <link slot="head" rel="preload" as="image" href="/images/home/students.webp" imagesrcset="/images/home/students-m.webp 640w, /images/home/students.webp 1215w" imagesizes="(max-width:899px) 60vw, 36vw" fetchpriority="high" />
   <!-- .home = sections sized to the landing design; .more = the detailed sections -->
   <main id="main">
     <div class="home">
@@ -108,6 +116,7 @@ const schema = [
     <div class="more">
       <Stats />
       <Marquee />
+      <WhatIs />
       <Roles />
       <ProductTour />
       <Academics />

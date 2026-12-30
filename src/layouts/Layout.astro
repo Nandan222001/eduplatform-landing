@@ -13,13 +13,19 @@ interface Props {
   path?: string;
   noindex?: boolean;
   schema?: object[];
+  /** Share image path (default: the logo card) and its description. */
+  image?: string;
+  imageAlt?: string;
+  /** Set for blog posts: marks the page as an article. */
+  published?: string;
   /** Site header + footer. Off for the link-in-bio page. */
   chrome?: boolean;
 }
-const { title, description, path = '/', noindex = false, schema = [], chrome = true } = Astro.props;
+const { title, description, path = '/', noindex = false, schema = [], chrome = true, image, imageAlt, published } = Astro.props;
 const site = Astro.site!.toString().replace(/\/$/, '');
 const canonical = site + path;
-const ogImage = site + '/og-image.jpg';
+const ogImage = site + (image ?? '/og-image.jpg');
+const ogAlt = image ? (imageAlt ?? title) : 'Sarasvi — Wisdom Through Education. The AI-powered school management platform.';
 ---
 <!doctype html>
 <html lang="en-IN" class="no-js">
@@ -47,16 +53,16 @@ const ogImage = site + '/og-image.jpg';
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {published && <meta property="article:published_time" content={published} />}
     <meta property="og:site_name" content="Sarasvi" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sarasvi — Wisdom Through Education. The AI-powered school management platform." />
+    {!image && <Fragment><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></Fragment>}
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />

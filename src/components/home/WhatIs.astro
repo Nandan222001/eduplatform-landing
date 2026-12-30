@@ -1,0 +1,18 @@
+---
+// Short, quotable answers for search and AI assistants. Same data feeds the FAQ schema and /llms.txt.
+import about from '../../data/about.json';
+const [main, ...rest] = about.answers;
+---
+<section class="section" id="what-is-sarasvi">
+  <div class="container wi">
+    <div>
+      <h2 class="section-title">{main.q}</h2>
+      <p class="wi-lead">{main.a}</p>
+      {rest.map((x) => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+    </div>
+    <table>
+      <caption>Sarasvi at a glance</caption>
+      <tbody>{about.facts.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+    </table>
+  </div>
+</section>

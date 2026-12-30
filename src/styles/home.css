@@ -18,7 +18,7 @@
 .h-name{display:block;font-size:calc(60 * var(--u));font-weight:800;letter-spacing:-.045em;line-height:1.05}
 .h-name b,.h-why h2 b{color:#FB8A0E;font-weight:800}
 .h-motto{display:block;font-size:calc(24.5 * var(--u));font-weight:800;white-space:nowrap;line-height:1.35}
-.h-sub{font-size:calc(17.5 * var(--u));font-weight:700;line-height:1.22;letter-spacing:-.02em;width:calc(270 * var(--u));margin-top:calc(8 * var(--u));color:var(--ink)}
+.h-sub{display:block;font-size:calc(17.5 * var(--u));font-weight:700;line-height:1.22;letter-spacing:-.02em;width:calc(270 * var(--u));margin-top:calc(8 * var(--u));color:var(--ink)}
 .h-text{font-size:calc(12.8 * var(--u));line-height:1.3;margin-top:calc(10 * var(--u));width:calc(270 * var(--u));color:#1E2759}
 .h-actions{display:flex;gap:calc(10 * var(--u));margin-top:calc(18 * var(--u))}
 .home .h-actions .btn{font-size:calc(11.8 * var(--u));padding-inline:calc(15 * var(--u))}
@@ -214,3 +214,9 @@
 .post-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .post-card>div{padding:var(--pad-card)}.post-card time,.post-card p{color:var(--ink-2);font-size:.92rem}.post-card h3{font-size:1.2rem;margin:8px 0}
 @media (max-width:860px){.post-grid{grid-template-columns:1fr}}
+.wi{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap-lg);align-items:start}
+.wi p{color:var(--ink-2)}.wi .wi-lead{font-size:1.15rem;color:var(--ink)}.wi h3{margin:24px 0 6px;font-size:1.2rem}
+.wi table{width:100%;border-collapse:collapse;background:#fff;border-radius:var(--r-card);box-shadow:var(--shadow-md);overflow:hidden}
+.wi caption{text-align:left;font-weight:700;font-size:1.2rem;padding:0 20px 14px}
+.wi th,.wi td{text-align:left;vertical-align:top;padding:14px 20px;border-bottom:1px solid var(--line)}.wi th{white-space:nowrap}.wi tr:last-child>*{border-bottom:0}
+@media (max-width:860px){.wi{grid-template-columns:minmax(0,1fr)}.wi th,.wi td{padding:12px 14px}}

@@ -52,6 +52,13 @@ It shows visitors, page views, demo requests, conversion and a visitor journey (
 
 If the Supabase variables are missing, `/api/submit` answers 503 and the forms open the visitor's email app instead, so no enquiry is lost; `/api/track` silently does nothing.
 
+## SEO / AI search
+
+- `src/data/about.json` – the short answers and key facts shown in "What is Sarasvi?". It also feeds the FAQ schema and `/llms.txt`, so edit facts there (and prices in `Pricing.astro`, the home schema and `about.json` together).
+- `/llms.txt` – plain-text site summary for AI assistants, generated at build; new blog posts are added automatically.
+- `/robots.txt` – names the search and AI crawlers that are allowed (`src/pages/robots.txt.ts`).
+- Blog posts use their own cover as the share image and their publish date as the sitemap `lastmod`.
+
 ## Brand
 
 The site uses a blue / purple theme with orange accents. The tokens are in
