@@ -6,7 +6,7 @@ const latest = getPosts()[0];
 const wa = (msg: string) => `https://wa.me/919226002903?text=${encodeURIComponent(msg)}`;
 const links = [
   { href: 'https://cal.com/nandan-singh-ptfgwh/30min', label: 'Book a free 30-min demo call', note: 'Pick a time that suits you', primary: true },
-  { href: '/features/#book-demo', label: 'Sarasvi: start the 30-day free trial', note: 'School management app · no credit card' },
+  { href: '/#book-demo', label: 'Sarasvi: start the 30-day free trial', note: 'School management app · no credit card' },
   { href: wa("Hi NMT Solutions, I saw your Instagram. I'd like a free concept for my business."), label: 'Get a free concept for your business', note: 'Apps, AI chatbots, automation, websites' },
   ...(latest ? [{ href: `/blog/${latest.slug}/`, label: `New guide: ${latest.meta.title}`, note: 'Sarasvi blog' }] : []),
   { href: '/blog/', label: 'All guides for schools', note: 'Fees, attendance, parents, exams' },

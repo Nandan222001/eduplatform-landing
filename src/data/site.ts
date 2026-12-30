@@ -4,7 +4,7 @@ export const phone = { label: '+91 92260 02903', href: 'tel:+919226002903' };
 export const whatsapp = 'https://wa.me/919226002903';
 export const loginUrl = import.meta.env.PUBLIC_DASHBOARD_URL || 'https://dashboard.sarasvi.site';
 
-const demo = '/features/#book-demo';
+const demo = '/#book-demo';
 // Set these two when the apps are listed; until then every download button opens the free-trial form.
 export const playStoreUrl = import.meta.env.PUBLIC_PLAY_STORE_URL || demo;
 export const appStoreUrl = import.meta.env.PUBLIC_APP_STORE_URL || demo;

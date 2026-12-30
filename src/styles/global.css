@@ -163,7 +163,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .role-card li::before{content:"";position:absolute;left:0;top:9px;width:16px;height:16px;background:currentColor;opacity:.9;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12.5l5 5L20 7'/%3E%3C/svg%3E") center/contain no-repeat}
 .rc-student{background:linear-gradient(135deg,#F5F6FF 0%,#D9CEFF 100%)}.rc-student .ic{background:#5B2BE0}.rc-student li::before{color:#5B2BE0}
 .rc-teacher{background:linear-gradient(135deg,#EEF1FF 0%,#DCE1FF 100%)}.rc-teacher .ic{background:#1D4ED8}.rc-teacher li::before{color:#1D4ED8}
-.rc-parent{background:linear-gradient(135deg,#E8FFFE 0%,#CCFCFA 100%)}.rc-parent .ic{background:#0E6FE0}.rc-parent li::before{color:#00838F}
+.rc-parent{background:linear-gradient(135deg,#E9F3FF 0%,#CBE2FF 100%)}.rc-parent .ic{background:#0E6FE0}.rc-parent li::before{color:#0E6FE0}
 .rc-admin{background:linear-gradient(135deg,#F8F9FF 0%,#E9ECFF 100%)}.rc-admin .ic{background:#3C4672}.rc-admin li::before{color:#3C4672}
 
 /* ============ CAROUSEL ============ */
@@ -417,15 +417,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none}
 .foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:20px 26px;font-size:.88rem;color:#D5DBF6}
 .foot-legal a+a{border-left:1px solid rgba(255,255,255,.5);margin-left:12px;padding-left:12px}.foot-legal a:hover{color:#FDB55A}
 
-/* newsletter card + inner page heading */
+/* newsletter card */
 .news-card{display:grid;grid-template-columns:1fr minmax(280px,440px);gap:20px 40px;align-items:center;background:#071147;color:#fff;border-radius:var(--r-card);padding:var(--pad-card);margin-block:var(--sp-stack)}
 .news-card h2{font-size:1.5rem}.news-card p{color:#D5DBF6}
 .news-card .form-status.ok{color:#9BF0C4}
 @media (max-width:760px){.news-card{grid-template-columns:minmax(0,1fr)}}
-.page-head{background:linear-gradient(180deg,#C6DCFC,#F5F6FF);padding:calc(var(--header-h) + clamp(44px,6vw,80px)) 0 clamp(44px,5vw,64px)}
-.page-head h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:16px;font-weight:800;letter-spacing:-.035em}
-.page-head-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px}
-
 /* ============ REVEAL ============ */
 .js .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
 .js .reveal.visible{opacity:1;transform:none}

@@ -1,21 +1,9 @@
 ---
-// Reviews are never typed in here. They come from /api/reviews: real feedback from
-// the form where the customer ticked "may publish" AND the admin approved it in the
-// admin panel (Feedback -> "Show on website"), shown word for word.
+// Feedback form. Approved feedback is displayed by home/Voices.astro.
 const endpoint = '/api/submit'; // Supabase via src/pages/api/submit.ts
 const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'contact@sarasvi.site';
 ---
 <section class="section alt-bg" id="testimonials">
-  <div id="reviewsBlock" hidden>
-    <div class="container center">
-      <span class="eyebrow gold"><svg class="icon"><use href="#i-msg"/></svg> From our customers</span>
-      <h2 class="section-title">What Schools <span class="grad-text">Are Saying</span></h2>
-    </div>
-    <div class="container">
-      <div class="t-carousel" id="tCarousel"></div>
-    </div>
-  </div>
-
   <div class="container fb-wrap reveal" id="feedback">
     <div class="fb-copy">
       <span class="eyebrow gold"><svg class="icon"><use href="#i-msg"/></svg> Already using Sarasvi?</span>
@@ -72,27 +60,3 @@ const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'contact@sarasvi.site';
     </div>
   </div>
 </section>
-<script>
-  // Fills the reviews carousel from approved feedback; the block stays hidden when there is none.
-  (function () {
-    var block = document.getElementById('reviewsBlock'), box = document.getElementById('tCarousel');
-    if (!block || !box) return;
-    var esc = function (v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
-    fetch('/api/reviews').then(function (r) { return r.json(); }).then(function (j) {
-      var list = (j && j.reviews) || []; if (!list.length) return;
-      box.innerHTML = list.map(function (r, i) {
-        var ini = esc(String(r.name || '?').split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase());
-        var who = [r.role, r.institution].filter(Boolean).join(' · ');
-        return '<div class="t-slide' + (i === 0 ? ' active' : '') + '"><p class="t-quote">\u201C' + esc(r.message) + '\u201D</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#5B2BE0,#3F1DB8)" aria-hidden="true">' + ini + '</div><div class="who"><b>' + esc(r.name) + '</b><span>' + esc(who) + '</span></div></div></div>';
-      }).join('') + (list.length > 1 ? '<div class="t-nav"><button id="tPrev" aria-label="Previous review">\u2039</button><button id="tNext" aria-label="Next review">\u203A</button></div>' : '');
-      block.hidden = false;
-      if (list.length < 2) return;
-      var slides = box.querySelectorAll('.t-slide'), n = 0, timer;
-      function show(x) { n = (x + slides.length) % slides.length; slides.forEach(function (s, k) { s.classList.toggle('active', k === n); }); }
-      function reset() { clearInterval(timer); timer = setInterval(function () { show(n + 1); }, 6500); }
-      document.getElementById('tPrev').onclick = function () { show(n - 1); reset(); };
-      document.getElementById('tNext').onclick = function () { show(n + 1); reset(); };
-      reset();
-    }).catch(function () {});
-  })();
-</script>

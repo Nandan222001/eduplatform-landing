@@ -58,7 +58,7 @@ The site uses a blue / purple theme with orange accents. The tokens are in
 `src/styles/global.css` under `/* TOKENS */`. **The logo keeps its own colours and
 fonts** (warm brown / orange, Cinzel + Open Sans) and does not follow the theme.
 
-- **Pages** — `/` is the design-exact landing page (`src/components/home/*`, `src/styles/home.css`; on desktop everything is sized in `--u`, one pixel of the 848px design). `/features/` holds the product tour, detailed features, pricing, full FAQ, feedback and demo forms. Old links such as `/#pricing` are forwarded there.
+- **Home page** — `src/pages/index.astro`: the landing design (`src/components/home/*`, `src/styles/home.css`; on desktop sized in `--u`, one pixel of the 848px design) followed by the detailed sections (tour, academics, AI, pricing, FAQ, demo form).
 - **Contact details, store links and social icons** — `src/data/site.ts`. A social icon appears once its `href` is filled in.
 - **"What Our Users Say"** — shows approved customer feedback only; until there is some, the cards describe who Sarasvi is for.
 - **Typeface** — Inter for headings and body, Kaushan Script for the "Learn Today" line. All self-hosted.

@@ -7,9 +7,9 @@ type Item = { href: string; label: string; sub?: [string, string][] };
 const links: Item[] = [
   { href: '/', label: 'Home' },
   { href: '/#about', label: 'About' },
-  { href: '/features/', label: 'Features', sub: [['/features/', 'All Features'], ['/features/#tour', 'Product Tour'], ['/features/#academics', 'Academics'], ['/features/#mobile', 'Mobile App'], ['/features/#pricing', 'Pricing']] },
-  { href: '/#students', label: 'For Students', sub: [['/features/#ai', 'AI Study Buddy'], ['/features/#engage', 'Gamified Learning'], ['/features/#growth', 'Student Growth'], [loginUrl, 'Student Login']] },
-  { href: '/#teachers', label: 'For Teachers', sub: [['/features/#academics', 'Attendance & Exams'], ['/features/#parents', 'Parent Updates'], ['/blog/', 'Guides & Blog'], [loginUrl, 'Teacher Login']] },
+  { href: '/#academics', label: 'Features', sub: [['/#tour', 'Product Tour'], ['/#roles', 'For Every Role'], ['/#academics', 'Academics'], ['/#ai', 'AI Learning'], ['/#mobile', 'Mobile App'], ['/#pricing', 'Pricing']] },
+  { href: '/#students', label: 'For Students', sub: [['/#ai', 'AI Study Buddy'], ['/#engage', 'Gamified Learning'], ['/#growth', 'Student Growth'], [loginUrl, 'Student Login']] },
+  { href: '/#teachers', label: 'For Teachers', sub: [['/#academics', 'Attendance & Exams'], ['/#parents', 'Parent Updates'], ['/blog/', 'Guides & Blog'], [loginUrl, 'Teacher Login']] },
   { href: '/#faq', label: 'FAQs' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -44,7 +44,7 @@ const current = (href: string) => (href === path ? 'page' : undefined);
     <nav aria-label="Mobile">
       <ul>
         {links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
-        <li><a href="/features/#pricing">Pricing</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
       </ul>
     </nav>
     <div class="mm-actions">
