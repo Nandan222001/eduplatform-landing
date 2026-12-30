@@ -22,6 +22,7 @@ Static, SEO-optimised landing page for **Sarasvi**, built with [Astro](https://a
 - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` – the backend (below). Server-only; set them in Vercel, never in browser code.
 - `IP_HASH_SALT` – any long random string; visitor IPs are hashed with it before being stored.
 - `PUBLIC_CONTACT_EMAIL` – mailbox shown in the footer, and the fallback if the backend is unreachable.
+- `PUBLIC_PLAY_STORE_URL`, `PUBLIC_APP_STORE_URL` – store pages for the download buttons. While empty, those buttons open the free-trial form.
 - `PUBLIC_GA_ID` – optional Google Analytics 4 ID. Supabase analytics work without it.
 
 ## Backend: Supabase (forms + analytics)
@@ -53,16 +54,14 @@ If the Supabase variables are missing, `/api/submit` answers 503 and the forms o
 
 ## Brand
 
-The **site palette is unchanged** — coral, purple, teal, gold and the warm cream
-background are all defined in `src/styles/global.css` under `/* TOKENS */`. Two
-extra tokens serve the Sarasvi lockup:
+The site uses a blue / purple theme with orange accents. The tokens are in
+`src/styles/global.css` under `/* TOKENS */`. **The logo keeps its own colours and
+fonts** (warm brown / orange, Cinzel + Open Sans) and does not follow the theme.
 
-| Token | Value | Use |
-| :-- | :-- | :-- |
-| `--cream` | `#FBF6EE` | Round badge behind the emblem (header + footer) |
-| `--brand-accent` | `var(--primary)` (`#FF7A45`) | The "i" in the wordmark, and the footer tagline |
-
-- **Typeface** — headings: Garamond Premier (web substitute: [EB Garamond](https://fonts.google.com/specimen/EB+Garamond)); body: [Open Sans](https://fonts.google.com/specimen/Open+Sans), both per the brand board. Self-hosted via `@fontsource-variable`, so there are no external font requests. The CSS product mockups keep the body face so they still read as software.
+- **Pages** — `/` is the design-exact landing page (`src/components/home/*`, `src/styles/home.css`; on desktop everything is sized in `--u`, one pixel of the 848px design). `/features/` holds the product tour, detailed features, pricing, full FAQ, feedback and demo forms. Old links such as `/#pricing` are forwarded there.
+- **Contact details, store links and social icons** — `src/data/site.ts`. A social icon appears once its `href` is filled in.
+- **"What Our Users Say"** — shows approved customer feedback only; until there is some, the cards describe who Sarasvi is for.
+- **Typeface** — Inter for headings and body, Kaushan Script for the "Learn Today" line. All self-hosted.
 - **Wordmark** — the header/footer lockup is the round emblem badge plus "Sarasv" in ink with a coral "i".
 - **Mark & icons** — `npm run brand` crops the emblem from `source-images/brand/sarasvi-lockup-cream.png`, repaints the artwork backdrop to the badge cream, and **re-maps the artwork's own navy / gold / sage onto the site palette** (navy → `--ink`, gold ornaments → `--primary` coral, sage lotus leaves → `--info` teal) while preserving every brush stroke's lightness — a colour change only, the line art is never redrawn. It then writes `public/images/brand/sarasvi-mark.png` (header/footer), `favicon.png`, `favicon-192.png`, `apple-touch-icon.png`, `logo-512.png` (schema logo) and `og-image.jpg` (the full lockup on the site's own `--bg`). The hand-authored `public/favicon.svg` carries the same three colours.
 - **Tagline** — "Wisdom Through Education", used in the footer, JSON-LD `slogan`, the web manifest and the social card.

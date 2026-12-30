@@ -1,0 +1,19 @@
+---
+import { email } from '../data/site';
+---
+<section class="news-card container" aria-label="Newsletter">
+  <div>
+    <h2>Product updates</h2>
+    <p>Release notes, teaching ideas and campus case studies. Once a month, no spam.</p>
+  </div>
+  <form class="news-form lead-form" method="post" action="/api/submit" data-endpoint="/api/submit" data-email={email} data-form="newsletter" novalidate>
+    <label for="nl-email" class="sr-only">Email address</label>
+    <div class="news-row">
+      <input id="nl-email" name="email" type="email" required autocomplete="email" inputmode="email" placeholder="you@school.edu" />
+      <button class="btn btn-primary btn-sm form-submit" type="submit"><span class="lbl">Subscribe</span><span class="spin" aria-hidden="true"></span></button>
+    </div>
+    <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off" /></div>
+    <span class="err" data-err-for="email"></span>
+    <p class="form-status" role="status" aria-live="polite"></p>
+  </form>
+</section>

@@ -98,4 +98,4 @@ Sarasvi provides an all-in-one school management platform designed specifically 
 - **Zero Hardware Upfront:** Works directly on existing smartphones or school tablets without requiring biometric machines or RFID readers.
 - **Affordable Annual Pricing:** Simple plans starting at ₹29 per student per month (Starter) and ₹59 per student per month (Growth, including full AI suite and gamification). Unlimited teachers and parents included.
 
-Ready to eliminate paper registers and reclaim morning teaching time? Explore [Sarasvi](https://www.sarasvi.site/) and [book a free demo](https://www.sarasvi.site/#book-demo) to start your 30-day free trial with zero credit card required and free data migration from Excel.
+Ready to eliminate paper registers and reclaim morning teaching time? Explore [Sarasvi](https://www.sarasvi.site/) and [book a free demo](https://www.sarasvi.site/features/#book-demo) to start your 30-day free trial with zero credit card required and free data migration from Excel.

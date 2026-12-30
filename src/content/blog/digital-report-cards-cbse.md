@@ -70,4 +70,4 @@ Sarasvi is built specifically to simplify Indian school administration by connec
 - **Free Data Migration:** Our support team handles moving your existing student records and grading structures securely into Sarasvi.
 - **Direct Support:** Reach out directly via email at [contact@sarasvi.site](mailto:contact@sarasvi.site) or call/WhatsApp at **+91 92260 02903**.
 
-To discover how modern digital reporting can eliminate term-end stress in your school, explore [Sarasvi](https://www.sarasvi.site/) and [book a free demo](https://www.sarasvi.site/#book-demo).
+To discover how modern digital reporting can eliminate term-end stress in your school, explore [Sarasvi](https://www.sarasvi.site/) and [book a free demo](https://www.sarasvi.site/features/#book-demo).

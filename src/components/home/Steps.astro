@@ -1,0 +1,28 @@
+---
+import Fi from '../Fi.astro';
+const steps = [['person_add', 'Sign Up', 'Create your account'], ['school', 'Explore Features', 'Access assignments, schedule & more'], ['check_circle', 'Track Progress', 'Stay updated with real-time insights'], ['emoji_events', 'Achieve More', 'Reach your goals']] as const;
+const cards = [
+  { id: 'students', cls: 'stu', img: 'student', w: 770, h: 718, alt: 'Smiling student holding a tablet', t: 'For Students', s: 'Learn Smarter, Stay Ahead', l: ['View Assignments & Timetable', 'Track Grades & Performance', 'Get Help from Study Buddy', 'Receive Instant Updates'], cta: 'Explore Student Features', href: '/features/#ai' },
+  { id: 'teachers', cls: 'tea', img: 'teacher', w: 744, h: 718, alt: 'Teacher in a saree standing by a blackboard', t: 'For Teachers', s: 'Manage Better, Teach Better', l: ['Create & Manage Assignments', 'Track Student Progress', 'Share Important Updates', 'Communicate Easily'], cta: 'Explore Teacher Features', href: '/features/#academics' },
+];
+---
+<section class="h-steps" id="how">
+  <div class="hw">
+    <h2>How Sarasvi Works?</h2>
+    <p class="h-lead">Get started in just a few simple steps</p>
+    <svg class="h-plane" viewBox="0 0 90 100" aria-hidden="true"><path fill="none" stroke="#8E7BEA" stroke-width="1.2" stroke-dasharray="4 3" d="M4 95c40-3 56-20 40-36S34 34 56 26"/><path fill="#8B5CF6" d="M48 16 86 2 72 32 62 24z"/><path fill="#5B2BE0" d="m62 24 24-22-29 19 1 11z"/></svg>
+    <ol class="h-steplist">{steps.map(([i, t, d], k) => <li><em>{k + 1}</em><Fi n={i} class={`st${k}`} /><b>{t}</b><span>{d}</span></li>)}</ol>
+  </div>
+</section>
+<section class="hw h-aud" aria-label="Who Sarasvi is for">
+  {cards.map((c) => (
+    <article class:list={['h-card', c.cls]} id={c.id}>
+      <img src={`/images/home/${c.img}.webp`} width={c.w} height={c.h} alt={c.alt} loading="lazy" />
+      <div>
+        <h2>{c.t}</h2><h3>{c.s}</h3>
+        <ul class="h-checks">{c.l.map((x) => <li><Fi n="check_circle" />{x}</li>)}</ul>
+        <a class="btn btn-pill" href={c.href}>{c.cta} <Fi n="arrow_forward" /></a>
+      </div>
+    </article>
+  ))}
+</section>

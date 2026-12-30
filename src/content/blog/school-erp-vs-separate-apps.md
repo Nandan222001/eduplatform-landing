@@ -86,4 +86,4 @@ Sarasvi is built specifically to solve the fragmentation of Indian school admini
 - **Free Data Migration:** Our support team handles moving your existing student records and fee structures safely out of old Excel sheets into Sarasvi.
 - **Dedicated Support:** Reach out directly via email at [contact@sarasvi.site](mailto:contact@sarasvi.site) or call/WhatsApp at **+91 92260 02903**.
 
-To see how an integrated platform replaces your school's scattered apps, explore [Sarasvi](https://www.sarasvi.site/) and [book a free demo](https://www.sarasvi.site/#book-demo).
+To see how an integrated platform replaces your school's scattered apps, explore [Sarasvi](https://www.sarasvi.site/) and [book a free demo](https://www.sarasvi.site/features/#book-demo).

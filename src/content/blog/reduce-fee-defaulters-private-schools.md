@@ -89,4 +89,4 @@ Managing fee collections, sending automated reminders, and keeping flawless fina
 - Maintain transparent, role-based financial reports and fee collection dashboards in real time.
 - Manage admissions, attendance, homework, report cards, and parent communication in one simple app (web, Android, iOS).
 
-Ready to streamline your school's administration and eliminate fee default stress? [Book a free demo](https://www.sarasvi.site/#book-demo) or contact our team at contact@sarasvi.site or +91 92260 02903.
+Ready to streamline your school's administration and eliminate fee default stress? [Book a free demo](https://www.sarasvi.site/features/#book-demo) or contact our team at contact@sarasvi.site or +91 92260 02903.

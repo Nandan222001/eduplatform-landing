@@ -1,0 +1,43 @@
+---
+import Fi from '../Fi.astro';
+import faqs from '../../data/home-faq.json';
+import { downloadUrl } from '../../data/site';
+---
+<section class="h-end">
+  <div class="hw h-end-in">
+    <img class="h-grad" src="/images/home/grad-books.webp" width="860" height="668" alt="" loading="lazy" />
+    <div class="h-faq" id="faq">
+      <h2>Frequently Asked Questions</h2>
+      {faqs.map((f) => (
+        <div class="faq-item">
+          <h3><button class="faq-q" aria-expanded="false" type="button">{f.q}<span aria-hidden="true">+</span></button></h3>
+          <div class="faq-a"><p>{f.a}</p></div>
+        </div>
+      ))}
+      <a class="h-more" href="/features/#faq">See all questions</a>
+    </div>
+    <div class="h-cta" id="download">
+      <div>
+        <h2>Ready to Experience Sarasvi?</h2>
+        <p>Download the app today and be a part of smarter education.</p>
+        <a class="btn btn-pill" href={downloadUrl}>Download App <Fi n="arrow_forward" /></a>
+      </div>
+      <div class="hp-phone p-logo" aria-hidden="true"><div class="hp-screen"><i class="hp-notch"></i>
+        <span class="logo"><span class="logo-mark"><img src="/images/brand/sarasvi-mark.png" alt="" width="34" height="34" loading="lazy" /></span><span class="logo-type"><span class="logo-text">Sarasv<span class="logo-i">i</span></span><span class="logo-tag">Wisdom &middot; Learning</span></span></span>
+      </div></div>
+    </div>
+  </div>
+  <svg class="h-endwave" viewBox="0 0 848 60" preserveAspectRatio="none" aria-hidden="true"><path fill="#7C4DFF" d="M0 24c60-24 150-16 240 0s160 24 260 20H0z"/><path fill="#071147" d="M0 36C120 8 240 34 380 40s300 6 468-6v26H0z"/></svg>
+</section>
+<dialog class="h-dialog" id="demoDialog" aria-label="Sarasvi demo video">
+  <button type="button" data-demo-close aria-label="Close video">×</button>
+  <video id="demoVideo" poster="/media/sarasvi-tour-poster.webp" width="1260" height="720" preload="none" controls playsinline>
+    <source src="/media/sarasvi-tour.webm" type="video/webm" /><source src="/media/sarasvi-tour.mp4" type="video/mp4" />
+  </video>
+</dialog>
+<script>
+  const dlg = document.getElementById('demoDialog') as HTMLDialogElement, vid = document.getElementById('demoVideo') as HTMLVideoElement;
+  document.querySelectorAll('[data-demo-open]').forEach((b) => b.addEventListener('click', () => { dlg.showModal(); vid.play().catch(() => {}); }));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || (e.target as Element).closest('[data-demo-close]')) dlg.close(); });
+  dlg.addEventListener('close', () => vid.pause());
+</script>

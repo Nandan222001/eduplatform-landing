@@ -81,4 +81,4 @@ Running an efficient school requires keeping every moving part synchronized—fr
 * **Real-Time Mobile Access:** Teachers, students, and parents view up-to-date schedules directly through the dedicated Sarasvi mobile app.
 * **All-in-One School Management:** Combine timetables with one-tap attendance, digital report cards, fee tracking, and automated parent alerts on a single platform.
 
-Simplify your school's daily operations and eliminate scheduling friction. Discover how [Sarasvi](https://www.sarasvi.site/) can transform your institution, and [book a free demo](https://www.sarasvi.site/#book-demo) today to see the platform in action.
+Simplify your school's daily operations and eliminate scheduling friction. Discover how [Sarasvi](https://www.sarasvi.site/) can transform your institution, and [book a free demo](https://www.sarasvi.site/features/#book-demo) today to see the platform in action.

@@ -102,4 +102,4 @@ Spend ten minutes each week on the fee report: total collected, total pending, a
 - you see collected and pending fees by class at any time
 - your existing Excel data is migrated for free
 
-Plans start at ₹29 per student per month, and every plan includes a **30-day free trial with no credit card**. If you would like to see how fee collection would work for your school, [book a free demo](https://www.sarasvi.site/#book-demo) or email contact@sarasvi.site.
+Plans start at ₹29 per student per month, and every plan includes a **30-day free trial with no credit card**. If you would like to see how fee collection would work for your school, [book a free demo](https://www.sarasvi.site/features/#book-demo) or email contact@sarasvi.site.

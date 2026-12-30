@@ -1,0 +1,12 @@
+---
+// Tilted CSS phone. Everything inside is sized in --p units, so one value scales the whole phone.
+interface Props { class?: string; label: string }
+const { class: c, label } = Astro.props;
+---
+<div class:list={['hp-phone', c]} role="img" aria-label={label}>
+  <div class="hp-screen" aria-hidden="true">
+    <i class="hp-notch"></i>
+    <div class="hp-status"><span>9:41</span><svg viewBox="0 0 40 12" fill="currentColor"><path d="M0 9h2v3H0zM3.5 7h2v5h-2zM7 4.5h2V12H7zM10.5 2h2v10h-2zM25 1h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H25a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2zm13 3.5h1.5v3H38z"/></svg></div>
+    <slot />
+  </div>
+</div>

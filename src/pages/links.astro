@@ -6,7 +6,7 @@ const latest = getPosts()[0];
 const wa = (msg: string) => `https://wa.me/919226002903?text=${encodeURIComponent(msg)}`;
 const links = [
   { href: 'https://cal.com/nandan-singh-ptfgwh/30min', label: 'Book a free 30-min demo call', note: 'Pick a time that suits you', primary: true },
-  { href: '/#book-demo', label: 'Sarasvi: start the 30-day free trial', note: 'School management app · no credit card' },
+  { href: '/features/#book-demo', label: 'Sarasvi: start the 30-day free trial', note: 'School management app · no credit card' },
   { href: wa("Hi NMT Solutions, I saw your Instagram. I'd like a free concept for my business."), label: 'Get a free concept for your business', note: 'Apps, AI chatbots, automation, websites' },
   ...(latest ? [{ href: `/blog/${latest.slug}/`, label: `New guide: ${latest.meta.title}`, note: 'Sarasvi blog' }] : []),
   { href: '/blog/', label: 'All guides for schools', note: 'Fees, attendance, parents, exams' },
@@ -14,7 +14,7 @@ const links = [
   { href: 'mailto:contact@sarasvi.site', label: 'Email us', note: 'contact@sarasvi.site' },
 ];
 ---
-<Layout title="NMT Solutions × Sarasvi | Links" description="Book a free demo, try Sarasvi free for 30 days, or get a free concept for your business." path="/links/" noindex>
+<Layout title="NMT Solutions × Sarasvi | Links" description="Book a free demo, try Sarasvi free for 30 days, or get a free concept for your business." path="/links/" noindex chrome={false}>
   <main class="links" id="main">
     <img class="mark" src="/images/brand/sarasvi-mark.png" alt="" width="72" height="72" />
     <h1>NMT Solutions <span>×</span> Sarasvi</h1>
@@ -45,6 +45,6 @@ const links = [
   .lk .t{font-weight:700;font-size:1.02rem;line-height:1.35}
   .lk .n{font-size:.86rem;color:var(--ink-2)}
   .lk.primary{background:var(--primary);border-color:var(--primary);color:#fff}
-  .lk.primary .n{color:#ffe3cc}
+  .lk.primary .n{color:#E4E0FF}
   .foot{margin-top:30px;font-size:.85rem;color:var(--ink-2)}
 </style>

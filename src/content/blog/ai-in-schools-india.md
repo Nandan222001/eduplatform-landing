@@ -75,4 +75,4 @@ Sarasvi is an AI-powered school management platform built specifically to suppor
 - **Attendance & Administration:** Eliminates manual registers with one-tap attendance, automated parent alerts, and seamless fee tracking.
 - **Complete Data Privacy:** Ensures every school's records are kept strictly isolated and secure, adhering to rigorous compliance standards.
 
-Discover how [Sarasvi](https://www.sarasvi.site/) can transform your school's operations, and [book a free demo](https://www.sarasvi.site/#book-demo) today to experience a 30-day free trial with zero upfront credit card requirement. Contact us at contact@sarasvi.site or call/WhatsApp +91 92260 02903.
+Discover how [Sarasvi](https://www.sarasvi.site/) can transform your school's operations, and [book a free demo](https://www.sarasvi.site/features/#book-demo) today to experience a 30-day free trial with zero upfront credit card requirement. Contact us at contact@sarasvi.site or call/WhatsApp +91 92260 02903.

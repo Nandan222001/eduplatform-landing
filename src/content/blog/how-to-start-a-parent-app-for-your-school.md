@@ -90,4 +90,4 @@ Parent adoption relies heavily on initial onboarding friction. If a parent strug
 - **Complete Privacy:** Teacher and parent phone numbers remain masked, protecting personal privacy after school hours.
 - **Zero-Stress Migration:** We provide free data migration from Excel and a 30-day free trial with no credit card required.
 
-Ready to modernise your school communication? [Book a free Sarasvi demo today](https://www.sarasvi.site/#book-demo) or reach out via email at contact@sarasvi.site or phone/WhatsApp at +91 92260 02903.
+Ready to modernise your school communication? [Book a free Sarasvi demo today](https://www.sarasvi.site/features/#book-demo) or reach out via email at contact@sarasvi.site or phone/WhatsApp at +91 92260 02903.

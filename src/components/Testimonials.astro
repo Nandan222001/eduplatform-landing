@@ -83,7 +83,7 @@ const email = import.meta.env.PUBLIC_CONTACT_EMAIL ?? 'contact@sarasvi.site';
       box.innerHTML = list.map(function (r, i) {
         var ini = esc(String(r.name || '?').split(/\s+/).map(function (w) { return w[0]; }).join('').slice(0, 2).toUpperCase());
         var who = [r.role, r.institution].filter(Boolean).join(' · ');
-        return '<div class="t-slide' + (i === 0 ? ' active' : '') + '"><p class="t-quote">\u201C' + esc(r.message) + '\u201D</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#BF5000,#8A3A00)" aria-hidden="true">' + ini + '</div><div class="who"><b>' + esc(r.name) + '</b><span>' + esc(who) + '</span></div></div></div>';
+        return '<div class="t-slide' + (i === 0 ? ' active' : '') + '"><p class="t-quote">\u201C' + esc(r.message) + '\u201D</p><div class="t-person"><div class="t-avatar" style="background:linear-gradient(135deg,#5B2BE0,#3F1DB8)" aria-hidden="true">' + ini + '</div><div class="who"><b>' + esc(r.name) + '</b><span>' + esc(who) + '</span></div></div></div>';
       }).join('') + (list.length > 1 ? '<div class="t-nav"><button id="tPrev" aria-label="Previous review">\u2039</button><button id="tNext" aria-label="Next review">\u203A</button></div>' : '');
       block.hidden = false;
       if (list.length < 2) return;

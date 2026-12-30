@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import Newsletter from '../../components/Newsletter.astro';
 import { getPosts, fmtDate } from '../../lib/blog';
 const site = Astro.site?.origin ?? 'https://www.sarasvi.site';
 const posts = getPosts();
@@ -35,8 +36,9 @@ const schema = [{
     <div class="cta">
       <h2>See Sarasvi running in your school</h2>
       <p>30-day free trial, no credit card. Free data migration from Excel.</p>
-      <a class="btn btn-primary" href="/#book-demo">Book a free demo</a>
+      <a class="btn btn-primary" href="/features/#book-demo">Book a free demo</a>
     </div>
+    <Newsletter />
   </main>
 </Layout>
 
