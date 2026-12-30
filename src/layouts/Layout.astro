@@ -2,6 +2,9 @@
 import '../styles/fonts.css';
 import '../styles/global.css';
 import '../styles/forms.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import IconSprite from '../components/IconSprite.astro';
 import Analytics from '../components/Analytics.astro';
 
 interface Props {
@@ -10,11 +13,19 @@ interface Props {
   path?: string;
   noindex?: boolean;
   schema?: object[];
+  /** Share image path (default: the logo card) and its description. */
+  image?: string;
+  imageAlt?: string;
+  /** Set for blog posts: marks the page as an article. */
+  published?: string;
+  /** Site header + footer. Off for the link-in-bio page. */
+  chrome?: boolean;
 }
-const { title, description, path = '/', noindex = false, schema = [] } = Astro.props;
+const { title, description, path = '/', noindex = false, schema = [], chrome = true, image, imageAlt, published } = Astro.props;
 const site = Astro.site!.toString().replace(/\/$/, '');
 const canonical = site + path;
-const ogImage = site + '/og-image.jpg';
+const ogImage = site + (image ?? '/og-image.jpg');
+const ogAlt = image ? (imageAlt ?? title) : 'Sarasvi — Wisdom Through Education. The AI-powered school management platform.';
 ---
 <!doctype html>
 <html lang="en-IN" class="no-js">
@@ -26,12 +37,12 @@ const ogImage = site + '/og-image.jpg';
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
-    <meta name="theme-color" content="#BF5000" />
+    <meta name="theme-color" content="#F5F6FF" />
     <meta name="author" content="Sarasvi Technologies" />
 
     <!-- the two faces every page paints first -->
-    <link rel="preload" href="/fonts/open-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/eb-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/cinzel-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
 
     <!-- Full (absolute) icon URLs. Google shows favicons whose size is a multiple of 48px, at a stable URL. -->
     <link rel="icon" href={site + '/favicon.ico'} sizes="48x48" />
@@ -42,16 +53,16 @@ const ogImage = site + '/og-image.jpg';
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={published ? 'article' : 'website'} />
+    {published && <meta property="article:published_time" content={published} />}
     <meta property="og:site_name" content="Sarasvi" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Sarasvi — Wisdom Through Education. The AI-powered school management platform." />
+    {!image && <Fragment><meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" /></Fragment>}
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -61,7 +72,10 @@ const ogImage = site + '/og-image.jpg';
     {schema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   </head>
   <body>
+    {chrome && <Fragment><IconSprite /><Header path={path} /></Fragment>}
     <slot />
+    {chrome && <Footer />}
     <Analytics />
+    {chrome && <script>import '../scripts/main.js';</script>}
   </body>
 </html>

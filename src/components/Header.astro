@@ -1,14 +1,19 @@
 ---
-const loginUrl = import.meta.env.PUBLIC_DASHBOARD_URL || 'https://dashboard.sarasvi.site';
-const links = [
-  ['#tour', 'Product Tour'],
-  ['#ai', 'AI Learning'],
-  ['#engage', 'Gamification'],
-  ['#parents', 'Parents'],
-  ['#mobile', 'Mobile'],
-  ['#pricing', 'Pricing'],
-  ['#faq', 'FAQ'],
+import Fi from './Fi.astro';
+import { loginUrl, downloadUrl } from '../data/site';
+interface Props { path?: string }
+const { path = '/' } = Astro.props;
+type Item = { href: string; label: string; sub?: [string, string][] };
+const links: Item[] = [
+  { href: '/', label: 'Home' },
+  { href: '/#about', label: 'About' },
+  { href: '/#academics', label: 'Features', sub: [['/#tour', 'Product Tour'], ['/#roles', 'For Every Role'], ['/#academics', 'Academics'], ['/#ai', 'AI Learning'], ['/#mobile', 'Mobile App'], ['/#pricing', 'Pricing']] },
+  { href: '/#students', label: 'For Students', sub: [['/#ai', 'AI Study Buddy'], ['/#engage', 'Gamified Learning'], ['/#growth', 'Student Growth'], [loginUrl, 'Student Login']] },
+  { href: '/#teachers', label: 'For Teachers', sub: [['/#academics', 'Attendance & Exams'], ['/#parents', 'Parent Updates'], ['/blog/', 'Guides & Blog'], [loginUrl, 'Teacher Login']] },
+  { href: '/#faq', label: 'FAQs' },
+  { href: '#contact', label: 'Contact' },
 ];
+const current = (href: string) => (href === path ? 'page' : undefined);
 ---
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -20,12 +25,16 @@ const links = [
     </a>
     <nav aria-label="Primary" class="nav-desktop">
       <ul class="nav-links">
-        {links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+        {links.map((l) => (
+          <li class:list={{ 'has-sub': l.sub }}>
+            <a href={l.href} aria-current={current(l.href)}>{l.label}{l.sub && <Fi n="expand_more" class="chev" />}</a>
+            {l.sub && <ul class="sub">{l.sub.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>}
+          </li>
+        ))}
       </ul>
     </nav>
     <div class="nav-cta">
-      <a href={loginUrl} class="btn btn-outline btn-sm">Login</a>
-      <a href="#book-demo" class="btn btn-primary btn-sm nav-cta-btn">Book a Demo</a>
+      <a href={downloadUrl} class="btn btn-primary btn-pill nav-cta-btn"><Fi n="download" /> Download App</a>
       <button class="hamburger" id="hamburger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
       </button>
@@ -34,13 +43,13 @@ const links = [
   <div class="mobile-menu" id="mobileMenu" hidden>
     <nav aria-label="Mobile">
       <ul>
-        {links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+        {links.map((l) => <li><a href={l.href} aria-current={current(l.href)}>{l.label}</a></li>)}
+        <li><a href="/#pricing">Pricing</a></li>
       </ul>
     </nav>
     <div class="mm-actions">
+      <a href={downloadUrl} class="btn btn-primary">Download App</a>
       <a href={loginUrl} class="btn btn-outline">Login</a>
-      <a href="#book-demo" class="btn btn-primary">Start 30-Day Free Trial</a>
-      <a href="#pricing" class="btn btn-outline">View Pricing</a>
     </div>
   </div>
 </header>

@@ -65,7 +65,7 @@ if(tourVid&&tourPlay){
 
 /* skeleton loading for content images (see .sk in forms.css) */
 document.querySelectorAll('main img').forEach(function(img){
-  if(img.closest('.logo-mark'))return;
+  if(img.closest('.logo-mark,.home'))return;
   if(img.complete&&img.naturalWidth)return;   // already painted: nothing to stand in for
   img.classList.add('sk');
   function done(){img.classList.add('is-loaded')}
@@ -114,7 +114,7 @@ document.querySelectorAll('.role-grid,.f-grid,.price-grid,.stats-grid').forEach(
   Array.prototype.forEach.call(g.children,function(c,k){c.style.transitionDelay=(k*90)+'ms';if(c.classList.contains('reveal'))c.classList.add('zoom');});
 });
 
-var mq=document.getElementById('mqTrack');mq.innerHTML+=mq.innerHTML;
+var mq=document.getElementById('mqTrack');if(mq)mq.innerHTML+=mq.innerHTML;
 
 // ---- Forms: JSON to /api/submit (Supabase). Field errors from the server are shown
 // inline; if the backend is not configured yet (503) we fall back to the visitor's

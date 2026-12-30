@@ -24,8 +24,10 @@ const schema: object[] = [{
   mainEntityOfPage: url,
   image: meta.cover ? site + meta.cover : site + '/og-image.jpg',
   keywords: (meta.keywords ?? []).join(', '),
-  author: { '@type': 'Organization', name: 'Sarasvi', url: site + '/' },
-  publisher: { '@type': 'Organization', name: 'Sarasvi', logo: { '@type': 'ImageObject', url: site + '/logo-512.png' } },
+  inLanguage: 'en-IN',
+  wordCount: post.words,
+  author: { '@type': 'Organization', '@id': site + '/#org', name: 'Sarasvi', url: site + '/' },
+  publisher: { '@type': 'Organization', '@id': site + '/#org', name: 'Sarasvi', logo: { '@type': 'ImageObject', url: site + '/logo-512.png' } },
 }, {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -41,7 +43,7 @@ if (meta.faqs?.length) schema.push({
   mainEntity: meta.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
 });
 ---
-<Layout title={`${meta.title} | Sarasvi`} description={meta.description} path={`/blog/${slug}/`} schema={schema}>
+<Layout title={meta.title.length > 50 ? meta.title : `${meta.title} | Sarasvi`} description={meta.description} image={meta.cover} imageAlt={meta.coverAlt} published={meta.date} path={`/blog/${slug}/`} schema={schema}>
   <main class="post container" id="main">
     <p class="crumb"><a href="/">Sarasvi</a> / <a href="/blog/">Blog</a></p>
     <article>

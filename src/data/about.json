@@ -1,0 +1,17 @@
+{
+ "answers": [
+  { "q": "What is Sarasvi?", "a": "Sarasvi is an AI-powered school management app for schools in India. It brings attendance, timetable, exams, fee collection, a parent app, live classes and an AI Study Buddy into one platform that works on the web, Android and iPhone. It is made by Sarasvi Technologies Pvt. Ltd." },
+  { "q": "Who is Sarasvi for?", "a": "Sarasvi is for K-12 schools, school groups and coaching institutes. Principals and office staff run the school on it, teachers take attendance and grade work, students learn with the AI Study Buddy, and parents follow progress and pay fees." },
+  { "q": "How does a school get started with Sarasvi?", "a": "Book a free demo and start a 30-day free trial with no credit card. The Sarasvi team moves your student, teacher and past records from Excel for you. Most single schools are running in 5–7 working days." }
+ ],
+ "facts": [
+  ["Type", "School management software (school ERP) with AI learning tools"],
+  ["Made for", "K-12 schools, school groups and coaching institutes in India"],
+  ["Works on", "Web browser, Android and iPhone, with offline mode in the apps"],
+  ["Price", "Starter ₹29 and Growth ₹59 per student per month, billed annually, GST extra. Enterprise is custom"],
+  ["Free trial", "30 days, no credit card required"],
+  ["Setup time", "5–7 working days for most single schools"],
+  ["Fee payments", "UPI, card, net banking or wallet, inside the app"],
+  ["Contact", "+91 92260 02903 · contact@sarasvi.site"]
+ ]
+}

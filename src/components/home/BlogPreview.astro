@@ -1,0 +1,22 @@
+---
+import { getPosts, fmtDate } from '../../lib/blog';
+const posts = getPosts().slice(0, 3);
+---
+{posts.length > 0 && (
+  <section class="section" id="guides">
+    <div class="container center reveal">
+      <span class="eyebrow"><svg class="icon"><use href="#i-book"/></svg> Guides for schools</span>
+      <h2 class="section-title">Fresh From <span class="grad-text">Our Blog</span></h2>
+      <p class="section-sub">Practical guides for school owners, principals and administrators in India.</p>
+    </div>
+    <div class="container post-grid">
+      {posts.map((p) => (
+        <a class="post-card reveal" href={`/blog/${p.slug}/`}>
+          {p.meta.cover && <img src={p.meta.cover} alt={p.meta.coverAlt ?? ''} width="1200" height="675" loading="lazy" decoding="async" />}
+          <div><time datetime={p.meta.date}>{fmtDate(p.meta.date)}</time><h3>{p.meta.title}</h3><p>{p.meta.description}</p></div>
+        </a>
+      ))}
+    </div>
+    <p class="center"><a class="btn btn-outline btn-pill" href="/blog/">See all guides</a></p>
+  </section>
+)}

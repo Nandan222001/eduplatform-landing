@@ -1,0 +1,45 @@
+---
+import Fi from '../Fi.astro';
+import Phone from './Phone.astro';
+import PhoneTabs from './PhoneTabs.astro';
+import { playStoreUrl, appStoreUrl, downloadUrl } from '../../data/site';
+const quick = [['assignment', 'Assignments', '#6D3BEB', '#EBD3F8'], ['calendar_month', 'Schedule', '#1D5FE0', '#CFE0FF'], ['insights', 'Grades', '#0E9F6E', '#BDEBDB'], ['smart_toy', 'Study Buddy', '#1D4ED8', '#D3CCFF'], ['campaign', 'Notices', '#F0620F', '#FFDDBB'], ['apps', 'More', '#3B6FD8', '#BBD3FA']] as const;
+const strip = [['trending_up', 'Track Performance', 'Know your progress'], ['calendar_month', 'Manage Assignments', 'Never miss a deadline'], ['notifications', 'Get Instant Updates', 'Stay informed'], ['smart_toy', 'Study Buddy', 'Learn with AI'], ['groups', 'Easy for Teachers', 'Manage with ease']] as const;
+---
+<section class="h-hero" id="top">
+  <div class="h-sky" aria-hidden="true"></div>
+  <div class="hw h-stage">
+    <img class="h-campus" src="/images/home/campus.webp" width="2192" height="1480" alt="" />
+    <div class="h-copy">
+      <span class="h-pill">Smart Learning Companion</span>
+      <h1><span class="h-name">Saras<b>vi</b></span> <span class="h-motto">Learn • Track • Achieve</span> <span class="h-sub">A Complete Education Platform for Students and Teachers</span></h1>
+      <p class="h-text">Track progress, manage assignments, get instant updates and build a brighter future.</p>
+      <div class="h-actions">
+        <a class="btn btn-primary btn-pill" href={downloadUrl}><Fi n="download" /> Download App</a>
+        <button class="btn btn-pill h-demo" type="button" data-demo-open data-track="Watch Demo"><Fi n="play_circle" /> Watch Demo</button>
+      </div>
+      <div class="h-stores">
+        <a href={playStoreUrl} data-track="Google Play" aria-label="Get it on Google Play"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#00D2FF" d="M3 1.8v20.4L13.2 12z"/><path fill="#00F076" d="M3 1.8 13.2 12l3.3-3.3L4.7 1.3C4 .9 3.3 1.1 3 1.8z"/><path fill="#FF3A44" d="M3 22.2 13.2 12l3.3 3.3L4.7 22.7c-.7.4-1.4.2-1.7-.5z"/><path fill="#FFC900" d="m16.5 8.7 4.2 2.4c.8.5.8 1.3 0 1.8l-4.2 2.4L13.2 12z"/></svg><span><small>GET IT ON</small>Google Play</span></a>
+        <a href={appStoreUrl} data-track="App Store" aria-label="Download on the App Store"><Fi n="apple" /><span><small>Download on the</small>App Store</span></a>
+      </div>
+    </div>
+    <div class="h-art">
+      <svg class="h-doodles" viewBox="0 0 300 120" fill="none" stroke="#1D4ED8" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m213 22 5 6 8-1-4 7 4 7-8-2-6 5-1-8-7-4 8-3zM60 98l4 5 7-1-4 6 3 6-7-2-5 5v-8l-6-3 7-3z"/><path stroke="#F59A1B" d="M187 47c2-4 5-2 3 1l-3 4-3-4c-2-3 1-5 3-1zM276 45l16-8"/><path d="M292 37c10 4 14 9 16 14"/></svg>
+      <svg class="h-cap" viewBox="0 0 64 48" aria-hidden="true"><path fill="#0F1C63" d="M15 22v15c6 7 24 10 33 3V24z"/><path fill="#17297F" d="M2 19 24 2l38 4-14 20z"/><path stroke="#F59A1B" stroke-width="1.8" fill="none" d="m30 13-21 9v14M61 7l1 16"/><path fill="#F59A1B" d="m7 35 5 1-1 10-5-1zM60 22l4 1v9l-3-1z"/></svg>
+      <img class="h-kids" src="/images/home/students.webp" srcset="/images/home/students-m.webp 640w, /images/home/students.webp 1215w" sizes="(max-width:899px) 60vw, 36vw" width="1215" height="1524" alt="Two smiling school students in uniform, one giving a thumbs up" fetchpriority="high" />
+      <Phone class="p-home" label="Sarasvi app home screen with attendance, quick access and upcoming assignments">
+        <div class="s-hello"><div><b>Hello, Aarav! 👋</b><span>Keep going, you're doing great!</span></div><img src="/images/home/face-student.webp" alt="" width="200" height="200" /></div>
+        <div class="s-att"><div><small>This Month Attendance</small><b>92%</b><small>23 / 25 Days</small></div><i><Fi n="check_circle" /></i></div>
+        <div class="s-row"><b>Quick Access</b><span>View All →</span></div>
+        <div class="s-grid">{quick.map(([i, t, c, bg]) => <span><i style={`color:${c};background:${bg}`}><Fi n={i} /></i>{t}</span>)}</div>
+        <div class="s-row"><b>Upcoming Assignments</b></div>
+        <div class="s-task"><i><Fi n="calculate" /></i><div><b>Math Homework</b><span>Due Today • 10 Marks</span></div></div>
+        <PhoneTabs on="Home" />
+      </Phone>
+    </div>
+  </div>
+  <svg class="h-wave" viewBox="0 0 848 130" preserveAspectRatio="none" aria-hidden="true"><path fill="#C9B8FB" d="M0 70c80 30 200 46 330 30 170-22 300-82 420-78 45 2 75 12 98 24v84H0z"/><path fill="#7FA6FB" d="M0 88c120 26 240 26 360 6C520 66 640 26 740 38c50 6 84 20 108 34v58H0z"/><path fill="#EFF1FF" d="M0 98c140 24 300 22 440 2 150-22 280-40 408 6v24H0z"/></svg>
+</section>
+<div class="hw h-stripwrap">
+  <ul class="h-strip">{strip.map(([i, t, d]) => <li><Fi n={i} /><b>{t}</b><span>{d}</span></li>)}</ul>
+</div>

@@ -1,0 +1,6 @@
+---
+import Fi from '../Fi.astro';
+const { on } = Astro.props as { on: string };
+const tabs = [['home', 'Home'], ['assignment', 'Assignments'], ['calendar_month', 'Schedule'], ['insights', 'Grades'], ['person', 'Profile']] as const;
+---
+<div class="hp-tabs">{tabs.map(([i, t]) => <span class:list={{ on: t === on }}><Fi n={i} />{t}</span>)}</div>

@@ -22,6 +22,7 @@ Static, SEO-optimised landing page for **Sarasvi**, built with [Astro](https://a
 - `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` – the backend (below). Server-only; set them in Vercel, never in browser code.
 - `IP_HASH_SALT` – any long random string; visitor IPs are hashed with it before being stored.
 - `PUBLIC_CONTACT_EMAIL` – mailbox shown in the footer, and the fallback if the backend is unreachable.
+- `PUBLIC_PLAY_STORE_URL`, `PUBLIC_APP_STORE_URL` – store pages for the download buttons. While empty, those buttons open the free-trial form.
 - `PUBLIC_GA_ID` – optional Google Analytics 4 ID. Supabase analytics work without it.
 
 ## Backend: Supabase (forms + analytics)
@@ -51,18 +52,23 @@ It shows visitors, page views, demo requests, conversion and a visitor journey (
 
 If the Supabase variables are missing, `/api/submit` answers 503 and the forms open the visitor's email app instead, so no enquiry is lost; `/api/track` silently does nothing.
 
+## SEO / AI search
+
+- `src/data/about.json` – the short answers and key facts shown in "What is Sarasvi?". It also feeds the FAQ schema and `/llms.txt`, so edit facts there (and prices in `Pricing.astro`, the home schema and `about.json` together).
+- `/llms.txt` – plain-text site summary for AI assistants, generated at build; new blog posts are added automatically.
+- `/robots.txt` – names the search and AI crawlers that are allowed (`src/pages/robots.txt.ts`).
+- Blog posts use their own cover as the share image and their publish date as the sitemap `lastmod`.
+
 ## Brand
 
-The **site palette is unchanged** — coral, purple, teal, gold and the warm cream
-background are all defined in `src/styles/global.css` under `/* TOKENS */`. Two
-extra tokens serve the Sarasvi lockup:
+The site uses a blue / purple theme with orange accents. The tokens are in
+`src/styles/global.css` under `/* TOKENS */`. **The logo keeps its own colours and
+fonts** (warm brown / orange, Cinzel + Open Sans) and does not follow the theme.
 
-| Token | Value | Use |
-| :-- | :-- | :-- |
-| `--cream` | `#FBF6EE` | Round badge behind the emblem (header + footer) |
-| `--brand-accent` | `var(--primary)` (`#FF7A45`) | The "i" in the wordmark, and the footer tagline |
-
-- **Typeface** — headings: Garamond Premier (web substitute: [EB Garamond](https://fonts.google.com/specimen/EB+Garamond)); body: [Open Sans](https://fonts.google.com/specimen/Open+Sans), both per the brand board. Self-hosted via `@fontsource-variable`, so there are no external font requests. The CSS product mockups keep the body face so they still read as software.
+- **Home page** — `src/pages/index.astro`: the landing design (`src/components/home/*`, `src/styles/home.css`; on desktop sized in `--u`, one pixel of the 848px design) followed by the detailed sections (tour, academics, AI, pricing, FAQ, demo form).
+- **Contact details, store links and social icons** — `src/data/site.ts`. A social icon appears once its `href` is filled in.
+- **"What Our Users Say"** — shows approved customer feedback only; until there is some, the cards describe who Sarasvi is for.
+- **Typeface** — Inter for headings and body, Kaushan Script for the "Learn Today" line. All self-hosted.
 - **Wordmark** — the header/footer lockup is the round emblem badge plus "Sarasv" in ink with a coral "i".
 - **Mark & icons** — `npm run brand` crops the emblem from `source-images/brand/sarasvi-lockup-cream.png`, repaints the artwork backdrop to the badge cream, and **re-maps the artwork's own navy / gold / sage onto the site palette** (navy → `--ink`, gold ornaments → `--primary` coral, sage lotus leaves → `--info` teal) while preserving every brush stroke's lightness — a colour change only, the line art is never redrawn. It then writes `public/images/brand/sarasvi-mark.png` (header/footer), `favicon.png`, `favicon-192.png`, `apple-touch-icon.png`, `logo-512.png` (schema logo) and `og-image.jpg` (the full lockup on the site's own `--bg`). The hand-authored `public/favicon.svg` carries the same three colours.
 - **Tagline** — "Wisdom Through Education", used in the footer, JSON-LD `slogan`, the web manifest and the social card.
